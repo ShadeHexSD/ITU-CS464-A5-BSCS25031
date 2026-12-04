@@ -10,8 +10,10 @@ public class FrameStats : MonoBehaviour
     ProfilerRecorder gcAlloc;
 
     float timer;
+    float warmup;
     float totalMs;
     float worstMs;
+    long peakGc;
     int frames;
 
     void Awake()
@@ -35,8 +37,10 @@ public class FrameStats : MonoBehaviour
     void ResetWindow()
     {
         timer = 0f;
+        warmup = 1.0f;
         totalMs = 0f;
         worstMs = 0f;
+        peakGc = 0;
         frames = 0;
     }
 
@@ -44,12 +48,22 @@ public class FrameStats : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.F9)) ResetWindow();
 
-        float ms = Time.unscaledDeltaTime * 1000f;
+        float dt = Time.unscaledDeltaTime;
+        if (warmup > 0f)
+        {
+            warmup -= dt;
+            return;
+        }
+
+        float ms = dt * 1000f;
         totalMs += ms;
         frames++;
         if (ms > worstMs) worstMs = ms;
 
-        timer += Time.unscaledDeltaTime;
+        long gcBytes = gcAlloc.Valid ? gcAlloc.LastValue : 0;
+        if (gcBytes > peakGc) peakGc = gcBytes;
+
+        timer += dt;
         if (timer < 0.25f) return;
         timer = 0f;
 
@@ -57,10 +71,9 @@ public class FrameStats : MonoBehaviour
 
         float avgMs = frames > 0 ? totalMs / frames : ms;
         long batchCount = batches.Valid ? batches.LastValue : 0;
-        long gcBytes = gcAlloc.Valid ? gcAlloc.LastValue : 0;
 
         label.SetText(
-            "Frame: {0:1} ms (avg {1:1} / max {2:1})\nBatches: {3:0}\nGC Alloc: {4:0} B",
-            ms, avgMs, worstMs, batchCount, gcBytes);
+            "Frame: {0:1} ms (avg {1:1} / max {2:1})\nBatches: {3:0}\nGC Alloc: {4:0} B (peak {5:0} B)",
+            ms, avgMs, worstMs, batchCount, gcBytes, peakGc);
     }
 }

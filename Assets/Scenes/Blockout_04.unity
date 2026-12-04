@@ -242,7 +242,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 69058480014330511, guid: 007652dc4e916ba42bd781cbf6cfe1e9, type: 3}
       propertyPath: bobPhase
-      value: 0.9
+      value: 2.6999998
       objectReference: {fileID: 0}
     - target: {fileID: 165441309501321621, guid: 007652dc4e916ba42bd781cbf6cfe1e9, type: 3}
       propertyPath: EmissionModule.m_Bursts.Array.data[0].repeatInterval
@@ -330,11 +330,11 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 022a64e77265bd14aa9cdef92da8bc85, type: 2}
     - target: {fileID: 3022021796658031728, guid: 007652dc4e916ba42bd781cbf6cfe1e9, type: 3}
       propertyPath: bobPhase
-      value: 2.6999998
+      value: 4.5
       objectReference: {fileID: 0}
     - target: {fileID: 3039507168882654453, guid: 007652dc4e916ba42bd781cbf6cfe1e9, type: 3}
       propertyPath: bobPhase
-      value: 3.6
+      value: 1.8
       objectReference: {fileID: 0}
     - target: {fileID: 3107383342816564660, guid: 007652dc4e916ba42bd781cbf6cfe1e9, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -350,7 +350,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 022a64e77265bd14aa9cdef92da8bc85, type: 2}
     - target: {fileID: 3874152995826749119, guid: 007652dc4e916ba42bd781cbf6cfe1e9, type: 3}
       propertyPath: bobPhase
-      value: 4.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4517558253132293383, guid: 007652dc4e916ba42bd781cbf6cfe1e9, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
@@ -390,7 +390,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4675481441171762921, guid: 007652dc4e916ba42bd781cbf6cfe1e9, type: 3}
       propertyPath: bobPhase
-      value: 1.8
+      value: 3.6
       objectReference: {fileID: 0}
     - target: {fileID: 4816491902802154603, guid: 007652dc4e916ba42bd781cbf6cfe1e9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -432,6 +432,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: e1312431dc3639346956eeada2d0bea2, type: 2}
+    - target: {fileID: 7102445178569920340, guid: 007652dc4e916ba42bd781cbf6cfe1e9, type: 3}
+      propertyPath: bobPhase
+      value: 0.9
+      objectReference: {fileID: 0}
     - target: {fileID: 7319482068930014277, guid: 007652dc4e916ba42bd781cbf6cfe1e9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -4.5280075

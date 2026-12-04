@@ -464,6 +464,7 @@ GameObject:
   m_Component:
   - component: {fileID: 703060817}
   - component: {fileID: 703060818}
+  - component: {fileID: 703060819}
   m_Layer: 0
   m_Name: GoalLamp_Baked
   m_TagString: Untagged
@@ -551,6 +552,54 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!114 &703060819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 703060816}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
+--- !u!1 &778977413 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3956730767153982444, guid: 093fe839515f0c94da505bc9b6263ea7, type: 3}
+  m_PrefabInstance: {fileID: 1033648450}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &778977414
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 778977413}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9cbc11a472eb684ea0b65f760c03ab5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PickupPool
+  prefab: {fileID: 3142539030321355003, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
+  prewarmCount: 12
 --- !u!114 &950367174 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2266126048057878157, guid: 093fe839515f0c94da505bc9b6263ea7, type: 3}
@@ -891,6 +940,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 8686088597750790656, guid: 093fe839515f0c94da505bc9b6263ea7, type: 3}
+      propertyPath: pool
+      value: 
+      objectReference: {fileID: 778977414}
     - target: {fileID: 8746637024886808334, guid: 093fe839515f0c94da505bc9b6263ea7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
       value: 1
@@ -955,6 +1008,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4250360938404874023, guid: 093fe839515f0c94da505bc9b6263ea7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1033648454}
+    - targetCorrespondingSourceObject: {fileID: 3956730767153982444, guid: 093fe839515f0c94da505bc9b6263ea7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 778977414}
   m_SourcePrefab: {fileID: 100100000, guid: 093fe839515f0c94da505bc9b6263ea7, type: 3}
 --- !u!4 &1033648451 stripped
 Transform:

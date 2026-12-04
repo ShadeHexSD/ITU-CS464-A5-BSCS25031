@@ -452,7 +452,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4179702741404578549, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
       propertyPath: bobPhase
-      value: 5.3999996
+      value: 6.2999997
       objectReference: {fileID: 0}
     - target: {fileID: 4630520901425600343, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -777,7 +777,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4179702741404578549, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
       propertyPath: bobPhase
-      value: 1.8
+      value: 4.5
       objectReference: {fileID: 0}
     - target: {fileID: 4630520901425600343, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -843,7 +843,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4179702741404578549, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
       propertyPath: bobPhase
-      value: 3.6
+      value: 5.3999996
       objectReference: {fileID: 0}
     - target: {fileID: 4630520901425600343, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -909,7 +909,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4179702741404578549, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
       propertyPath: bobPhase
-      value: 0.9
+      value: 7.2
       objectReference: {fileID: 0}
     - target: {fileID: 4630520901425600343, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1032,7 +1032,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4179702741404578549, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
       propertyPath: bobPhase
-      value: 6.2999997
+      value: 1.8
       objectReference: {fileID: 0}
     - target: {fileID: 4630520901425600343, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1088,6 +1088,25 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4630520901425600343, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
   m_PrefabInstance: {fileID: 1099021933}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1102395748 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 252768032189278361, guid: 6ac240b0b7fcc5845b501c2457ca85a0, type: 3}
+  m_PrefabInstance: {fileID: 1966975832}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1102395749
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1102395748}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9cbc11a472eb684ea0b65f760c03ab5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PickupPool
+  prefab: {fileID: 3142539030321355003, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
+  prewarmCount: 12
 --- !u!4 &1150866475 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 527418319453841924, guid: 9312e61f0ed3e8f4683c7250cba82b10, type: 3}
@@ -1169,7 +1188,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4179702741404578549, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
       propertyPath: bobPhase
-      value: 7.2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4630520901425600343, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1821,6 +1840,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1633483101}
     m_Modifications:
+    - target: {fileID: 4179702741404578549, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
+      propertyPath: bobPhase
+      value: 0.9
+      objectReference: {fileID: 0}
     - target: {fileID: 4630520901425600343, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -11.137863
@@ -2223,6 +2246,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 5523291825584956939, guid: 6ac240b0b7fcc5845b501c2457ca85a0, type: 3}
+      propertyPath: pool
+      value: 
+      objectReference: {fileID: 1102395749}
     - target: {fileID: 5674798468801152991, guid: 6ac240b0b7fcc5845b501c2457ca85a0, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 5
@@ -2449,6 +2476,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8573019990580239739, guid: 6ac240b0b7fcc5845b501c2457ca85a0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1966975839}
+    - targetCorrespondingSourceObject: {fileID: 252768032189278361, guid: 6ac240b0b7fcc5845b501c2457ca85a0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1102395749}
   m_SourcePrefab: {fileID: 100100000, guid: 6ac240b0b7fcc5845b501c2457ca85a0, type: 3}
 --- !u!4 &1966975833 stripped
 Transform:
@@ -2722,7 +2752,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4179702741404578549, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
       propertyPath: bobPhase
-      value: 4.5
+      value: 3.6
       objectReference: {fileID: 0}
     - target: {fileID: 4630520901425600343, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
       propertyPath: m_LocalPosition.x

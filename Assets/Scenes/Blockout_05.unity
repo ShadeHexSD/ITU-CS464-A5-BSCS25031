@@ -282,7 +282,7 @@ PrefabInstance:
       objectReference: {fileID: 800190514}
     - target: {fileID: 368702961811967484, guid: 07690ab878c52784caf1756863307d48, type: 3}
       propertyPath: bobPhase
-      value: 2.6999998
+      value: 4.5
       objectReference: {fileID: 0}
     - target: {fileID: 761647344012617355, guid: 07690ab878c52784caf1756863307d48, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -298,7 +298,7 @@ PrefabInstance:
       objectReference: {fileID: 2092373578}
     - target: {fileID: 1168531993455863481, guid: 07690ab878c52784caf1756863307d48, type: 3}
       propertyPath: bobPhase
-      value: 5.3999996
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1483532958499444202, guid: 07690ab878c52784caf1756863307d48, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -434,7 +434,7 @@ PrefabInstance:
       objectReference: {fileID: 2101695184}
     - target: {fileID: 5225708598816334155, guid: 07690ab878c52784caf1756863307d48, type: 3}
       propertyPath: bobPhase
-      value: 4.5
+      value: 3.6
       objectReference: {fileID: 0}
     - target: {fileID: 5537699759185181011, guid: 07690ab878c52784caf1756863307d48, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -450,7 +450,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6796972386006674343, guid: 07690ab878c52784caf1756863307d48, type: 3}
       propertyPath: bobPhase
-      value: 3.6
+      value: 2.6999998
       objectReference: {fileID: 0}
     - target: {fileID: 6955519144410546093, guid: 07690ab878c52784caf1756863307d48, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -498,12 +498,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7686048920851713507, guid: 07690ab878c52784caf1756863307d48, type: 3}
       propertyPath: bobPhase
-      value: 1.8
+      value: 0.9
       objectReference: {fileID: 0}
     - target: {fileID: 7713138428460865307, guid: 07690ab878c52784caf1756863307d48, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 971206e134e24024c944975c4b079cd3, type: 2}
+    - target: {fileID: 7792611717424193441, guid: 07690ab878c52784caf1756863307d48, type: 3}
+      propertyPath: bobPhase
+      value: 5.3999996
+      objectReference: {fileID: 0}
     - target: {fileID: 7795918090386704845, guid: 07690ab878c52784caf1756863307d48, type: 3}
       propertyPath: strikeVisual
       value: 
@@ -554,7 +558,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8931885838996656757, guid: 07690ab878c52784caf1756863307d48, type: 3}
       propertyPath: bobPhase
-      value: 0.9
+      value: 1.8
       objectReference: {fileID: 0}
     - target: {fileID: 8934491153017759082, guid: 07690ab878c52784caf1756863307d48, type: 3}
       propertyPath: m_StaticEditorFlags
