@@ -1524,6 +1524,54 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3179863736277324407, guid: 07690ab878c52784caf1756863307d48, type: 3}
   m_PrefabInstance: {fileID: 401956731}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &886777749
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 886777751}
+  - component: {fileID: 886777750}
+  m_Layer: 0
+  m_Name: '[LevelIntro]'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &886777750
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 886777749}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2438cb3e40dc64f4ba9872ead19b04be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelIntro
+  levelLighting: {fileID: 976551980}
+  door: {fileID: 980887326}
+  sunRiseSeconds: 1.5
+  doorAtSeconds: 0.9
+--- !u!4 &886777751
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 886777749}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &976551979
 GameObject:
   m_ObjectHideFlags: 0
@@ -1612,6 +1660,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &980887326 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3814942457592413673, guid: 07690ab878c52784caf1756863307d48, type: 3}
+  m_PrefabInstance: {fileID: 401956731}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6804f2a86d26a84b9a2fc732b829a30, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DoorController
 --- !u!1001 &1088536838
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2151,3 +2210,4 @@ SceneRoots:
   - {fileID: 562906068}
   - {fileID: 976551981}
   - {fileID: 2043531444}
+  - {fileID: 886777751}
