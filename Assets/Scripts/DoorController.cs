@@ -6,6 +6,7 @@ public class DoorController : MonoBehaviour
 
     [SerializeField] Animator animator;
     [SerializeField] Transform player;
+    [SerializeField] Transform interactionPoint;
     [SerializeField] AudioSource audioSource;
     [SerializeField] AudioClip openClip;
     [SerializeField] AudioClip closeClip;
@@ -42,7 +43,8 @@ public class DoorController : MonoBehaviour
         bool inRange = false;
         if (player != null)
         {
-            Vector3 diff = player.position - transform.position;
+            Vector3 origin = interactionPoint != null ? interactionPoint.position : transform.position;
+            Vector3 diff = player.position - origin;
             inRange = diff.sqrMagnitude <= range * range;
         }
 

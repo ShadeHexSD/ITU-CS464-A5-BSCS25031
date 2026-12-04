@@ -21,12 +21,14 @@ public class Hazard : MonoBehaviour
         if (restTime <= 0f) yield break;
 
         Collider zone = GetComponent<Collider>();
+        DoorController door = GetComponentInParent<DoorController>();
         if (warning != null) warning.SetActive(false);
         if (strikeVisual != null) strikeVisual.SetActive(false);
 
         while (true)
         {
             zone.enabled = false;
+            if (door != null) door.SetOpen(false);
             yield return new WaitForSeconds(restTime);
 
             // The assignment requires a visible warning of at least 0.5 s.
@@ -36,6 +38,7 @@ public class Hazard : MonoBehaviour
             if (warning != null) warning.SetActive(false);
             if (strikeVisual != null) strikeVisual.SetActive(true);
             zone.enabled = true;
+            if (door != null) door.SetOpen(true);
             yield return new WaitForSeconds(strikeTime);
 
             if (strikeVisual != null) strikeVisual.SetActive(false);
