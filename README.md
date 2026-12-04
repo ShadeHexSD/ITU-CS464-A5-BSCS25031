@@ -1,41 +1,60 @@
-# CS464 Assignment 04 · Tayyab Ahmed Minhas · BSCS25031
+# CS464 Assignment 05 · Tayyab Ahmed Minhas · BSCS25031
 
-**Video (90–180 s):** (https://drive.google.com/file/d/1GJd9u9SPhI5t06lS0FdDXfklDtfL3sHJ/view?usp=drive_link)
+**Video (90–180 s):** https://youtube.com/shorts/KwQQZ_PeS_s
 
 <p>
-<img src="Docs/hud-16x9.png" width="320" alt="The HUD at 16:9">
-<img src="Docs/hud-4x3.png" width="240" alt="The HUD at 4:3">
-<img src="Docs/hud-gray.png" width="320" alt="The HUD in grayscale">
+<img src="Docs/level-1.png" width="320" alt="Level 1 in its own light">
+<img src="Docs/level-4.png" width="320" alt="Level 4 in its own light">
+<img src="Docs/build-framestats.png" width="240" alt="FrameStats on the HUD of a build">
 </p>
 
-## Settings
+## The lights
 
-| Part | Setting | Value | Why |
+| Level | Mood | Sun · intensity | Ambient | Fog · density | Lamps · range | Lamp mode | Why |
+|---|---|---|---|---|---|---|---|
+| Menu (0) | a room with the lights on | #FFFFFF · 0.60 | #4A5568 | none | — | — | Plain white sun and flat slate ambient keep the menu UI easy to read with no fog in the way. |
+| 1 | morning | #FFE9C8 · 1.10 | #6E86A8 | #9AA9BE · 0.002 | 1 · 6 m | baked | Bright warm sun (`1.10`) and cool sky ambient give clean contrast on platforms, and a 6 m baked lamp marks the exit with no runtime shadow cost. |
+| 2 | afternoon | #FFC178 · 0.95 | #5A6B8C | #C0B49E · 0.005 | 2 · 5, 4 m | mixed | Warm orange sun (`0.95`) with light haze (`0.005`) sets a late-day tone; two mixed arch lamps (5 m, 4 m) bake bounce while still casting soft shadows. |
+| 3 | night | #4A5A78 · 0.28 | #232C44 | #0E131C · 0.012 | 1 · 9 m | realtime | Dim blue moonlight (`0.28`) and dark fog (`0.012`) drop the corners into shadow so the 9 m `BreathingLamp` campfire becomes the clear focal point. |
+| 4 | glacial | #BFE6FF · 0.55 | #3E5C78 | #16324A · 0.020 | 1 · 7 m | baked | Pale blue sun (`0.55`) and heavy cavern fog (`0.020`) close in the room; a 7 m baked ice lamp lights the goal while light probes catch moving objects. |
+| 5 | storm | #C8CFDC · 0.50 | #55606E | #3A4048 · 0.028 | 1 · 12 m | realtime | Flat grey sun (`0.50`) and thick fog (`0.028`) cut visibility down to ~54 m, so a 12 m realtime breathing beacon with soft shadows pulls you forward. |
+
+## The door
+
+| | Value | Why |
+|---|---|---|
+| Clips · swing | Door_Open, Door_Close reversed · 0.6 s · 92° | Animated on the `Hinge` child over 36 frames (0.6 s) so the frame stays still and `Door_Close` is the exact reverse. |
+| The curve | an ease with a small overshoot: 68.7° at 0.15 s, peak 96.9° at 0.38 s | Opens fast (`68.7°` in the first quarter) and swings `4.9°` past `92°` before settling, so it feels heavy instead of robotic. |
+| Close delay · range | 1.5 s · 3 m | `3 m` range gives plenty of room to press `E`, and `1.5 s` after stepping away lets you walk through before it shuts. |
+| Blend · exit time | 0.08 s · at a clip's end only | A `0.08 s` blend keeps transitions smooth, and `Has Exit Time` only sits on `Opening -> Open` and `Closing -> Closed` so clips finish cleanly. |
+| Animation Events | Door_Open 0.02 s door-open · Door_Close 0.58 s door-shut | Calls `PlayDoorSound(string)` at frame 1 for the latch and frame 35 for the slam, keeping audio locked to the animation instead of the script. |
+
+## The pickup
+
+| Spin · bob | Phase across a row | Pooled | Why |
 |---|---|---|---|
-| A | Harmony · base hue | split-complementary · 216° | The blue `#5A95ED` is the base. The red `#E74C3C` and amber `#F9E090` are the warm split-complements, while the cool teal `#55D6C2` keeps the health bar readable. The dark panel, mid button and light text are greys of one value scale. |
-| A | Dark · mid · light | `#19222E` · `#5A95ED` · `#EBF0F7` | The panel is dark, the button is the mid value, and the text is light. In grayscale they still read as three separate layers. |
-| A | Accents | `#E74C3C` · `#F9E090` | Red marks damage and game over; amber is the paler lag bar behind the teal health fill. |
-| A | HUD text on its panel | `#EBF0F7` on `#19222E` — 14.00 : 1 | Measured with the WCAG formula in `ColourUtil.Contrast`. It clears the required 4.5 : 1 for normal text. |
-| A | Button label on the button | `#14171C` on `#5A95ED` — 5.95 : 1 | A dark label is used because white on this blue is only 2.64 : 1. The measured pair clears 4.5 : 1. |
-| B | Music · SFX groups, as mixed | −3.2 dB · 0 dB | Music sits slightly below effects so a pickup or hit remains audible over it; SFX stays at unity. Both groups are exposed as `MusicVolume` and `SfxVolume`. |
-| B | Slider at 1 · 0.5 · 0.0001 | 0 dB · −6 dB · −80 dB | `Mathf.Log10(value) * 20f` maps the 0.0001–1 slider to a perceptual decibel scale instead of a near-silent 0–1 dB range. |
-| C | Enemy hum (`hum1.ogg`), in all five levels | Logarithmic · Min 1 m · Max 15 m | A guard is a local threat. Natural −6 dB per doubling tells the player how close it is before it starts chasing. |
-| C | Bounce-pad hum (`hum2.ogg`), in all five levels | Linear · Min 2 m · Max 25 m | The pad is a fixed landmark. Linear falloff to silence at 25 m gives a steady, predictable cue while navigating. |
-| C | AudioListener | on `AudioListenerRig` with `ListenerOnPlayer` | The follow camera sits several metres behind the player, so the camera's listener was removed. The rig puts the ears at the player and takes rotation from the camera. |
-| D | `unlocked` | int · default 1 | Level 1 is always open, and a never-set key must still open it. `SaveData.Unlocked` reads with this default. |
-| D | `best1` … `best5` | float · HasKey first | No time exists until a level is won. The menu checks `HasKey` before showing a best, then reads the float. |
-| D | `MusicVolume` | float · default 1 | The slider saves its linear value; a fresh install starts at full volume and `MixerApply` converts it to dB. |
-| D | `SfxVolume` | float · default 1 | The same rule keeps effects at full volume on a fresh install and lets `SaveData` own the key. |
+| 90° a second · 0.12 m at 1.5 bobs a second | bobPhase 0, 0.9, 1.8 … (radians) | pooled, 12 prewarmed | `visual.Rotate` with `Time.deltaTime` keeps spin speed steady at any framerate; `Mathf.Sin` with `0.9` rad steps keeps rows out of sync; `PickupPool` reuses 12 prewarmed coins so nothing is created or destroyed during play. |
+
+## The frame, in a development build
+
+| Reading | Before | After | Cause |
+|---|---|---|---|
+| Average frame | 3.7 ms | 4.1 ms | Both are well under the `16.7 ms` 60 fps budget; the `0.4 ms` difference is just from the camera angle when captured. |
+| Worst frame | 3391.8 ms | 2441.9 ms | First-frame scene load and shader warm-up spike in the dev build, cut down by ~950 ms once batching and pooling removed extra setup work. |
+| Batches | 460 | 170 | Marking non-moving props `BatchingStatic`, turning on Static Batching, and sharing materials cut batches by 63% (`460 -> 170`). |
+| GC Allocated In Frame | 0 B (idle) / spawn spikes | 0 B | `PickupPool` prewarms 12 coins in `Start()` and skips runtime `sparklePrefab` spawning when pooled, keeping gameplay GC at `0 B`. |
 
 ## Answers
 
-1. **What `Time.timeScale = 0` stops in my game, and what it doesn't:** `Time.timeScale = 0` stops physics steps, movement driven by `Time.deltaTime`, and coroutines waiting on `WaitForSeconds`. It does not stop `Update` itself, unscaled UI input, or `WaitForSecondsRealtime`. That is why the player's `Update` starts with `if (PauseMenu.IsPaused || EndScreens.Over) return;`, and why the loader uses unscaled time while a panel is frozen.
+1. **Which mode my sun and one lamp use, and what that costs me:** Every level's sun is set to **Realtime** with soft shadows so `LevelIntro` can fade it up from zero over 1.5 s without leaving old baked bounce behind. In Level 3 (*night*), the campfire point light is also **Realtime** with soft shadows and `BreathingLamp` flicker. A realtime point light renders six shadow-map faces every frame, so I kept realtime shadow lights to two max in any level.
 
-2. **What survives a LoadScene in my game, and how:** Statics such as `PauseMenu.IsPaused`, `EndScreens.Over` and the static `GameEvents` subscriptions survive a `LoadScene` because they live in managed memory, not in the scene. `DontDestroyOnLoad` keeps `SfxPlayer` and `PersistentMusic` alive with their single instances. `PlayerPrefs` also survives on disk. `LevelLoader.Load` resets `Time.timeScale` to 1, and each manager's `Awake` clears the static flags for the new scene.
+2. **What my Animator Controller's parameter does, and why the swing is not in the script:** The controller uses one `bool` called `Open`, hashed once in `DoorController` with `Animator.StringToHash("Open")`. Every trigger—pressing `E`, the `LevelIntro` coroutine, and the 1.5 s auto-close—goes through `SetOpen(bool)`. Leaving the `92°` swing and `96.9°` overshoot in the `Door_Open` and `Door_Close` clips lets the Animator handle the 0.08 s blends and fire `PlayDoorSound` Animation Events on frames 1 and 35.
 
-3. **Why every PlayerPrefs read in my game has a default:** PlayerPrefs returns zero for a missing numeric key, which would look like a real score, time or volume. A win with no saved best would show `0.0 s`; a fresh install would start with zero unlocked levels. `SaveData` therefore reads `unlocked` with default 1, volumes with default 1, and checks `HasKey` before reading `best1`–`best5`. Every read has a value the game can safely display.
+3. **What allocated in my Update, and what the fix was:** Earlier, `Spawner` called `Instantiate` for every coin and `Coin` spawned `sparklePrefab` on pickup, while `FrameStats` rebuilt strings too often. I swapped spawning to `PickupPool` with 12 prewarmed coins recycled via `Rent` and `Return`, skipped the runtime sparkle spawn for pooled coins, moved coin motion to simple math in `PickupSpin.Update`, and throttled `FrameStats` with `TMP_Text.SetText` to four updates a second.
 
-4. **An exception a forgotten unsubscribe would throw, and why mine can't:** `GameEvents.CoinCollected` and `GameEvents.PlayerDamaged` are static, so a listener that adds `+=` in `OnEnable` but forgets `-=` in `OnDisable` stays subscribed after a reload. The next coin calls a method on a destroyed object and throws `MissingReferenceException`, or duplicates the score. Every listener here — the bar, `HurtSound`, `HitSparks` and `ScoreListener` — unsubscribes in `OnDisable`, so a restart leaves no stale delegate.
+4. **My worst frame before the fix: what it was, what caused it, what it became:** In the Before development build, `FrameStats` showed `460` batches, a `3.7 ms` average frame, and a `3391.8 ms` worst frame from first-frame scene loading, shader warm-up, and unbatched draw calls. After marking static props `BatchingStatic`, sharing materials, and wiring `PickupPool`, batches dropped to `170`, the average stayed at `4.1 ms` (well below `16.7 ms`), and the worst frame fell to `2441.9 ms` with `0 B` GC during play.
+
+5. **What I cut, and why (Part D):** I left out locking player movement and panning the camera during `LevelIntro`'s 1.5-second sunrise and door open. Taking control away on every restart gets annoying fast when you already know the level, so running both on coroutines lets the scene open up while you can move right away.
 
 ## Credits
 
@@ -54,5 +73,3 @@
 - `maximize_001.ogg` · Kenney · https://kenney.nl/assets · CC0 1.0
 - `open_001.ogg` · Kenney · https://kenney.nl/assets · CC0 1.0
 - `pluck_002.ogg` · Kenney · https://kenney.nl/assets · CC0 1.0
-
-All audio assets are CC0, so attribution is not legally required; it is included here as courtesy.
