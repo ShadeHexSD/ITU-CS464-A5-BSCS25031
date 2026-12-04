@@ -963,6 +963,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1963927474}
     m_Modifications:
+    - target: {fileID: 4179702741404578549, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
+      propertyPath: bobPhase
+      value: 4.5
+      objectReference: {fileID: 0}
     - target: {fileID: 4630520901425600343, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 30.675226
@@ -1569,6 +1573,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1963927474}
     m_Modifications:
+    - target: {fileID: 4179702741404578549, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
+      propertyPath: bobPhase
+      value: 3.6
+      objectReference: {fileID: 0}
     - target: {fileID: 4630520901425600343, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 30.095226
@@ -1739,6 +1747,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1963927474}
     m_Modifications:
+    - target: {fileID: 4179702741404578549, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
+      propertyPath: bobPhase
+      value: 0.9
+      objectReference: {fileID: 0}
     - target: {fileID: 4630520901425600343, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 23.995226
@@ -1880,6 +1892,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1963927474}
     m_Modifications:
+    - target: {fileID: 4179702741404578549, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
+      propertyPath: bobPhase
+      value: 1.8
+      objectReference: {fileID: 0}
     - target: {fileID: 4630520901425600343, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 30.095226
@@ -2558,6 +2574,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1963927474}
     m_Modifications:
+    - target: {fileID: 4179702741404578549, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
+      propertyPath: bobPhase
+      value: 6.2999997
+      objectReference: {fileID: 0}
     - target: {fileID: 4630520901425600343, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -18.004774
@@ -2824,6 +2844,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1963927474}
     m_Modifications:
+    - target: {fileID: 4179702741404578549, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
+      propertyPath: bobPhase
+      value: 8.099999
+      objectReference: {fileID: 0}
     - target: {fileID: 4630520901425600343, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 7.9952273
@@ -2913,6 +2937,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1963927474}
     m_Modifications:
+    - target: {fileID: 4179702741404578549, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
+      propertyPath: bobPhase
+      value: 7.2
+      objectReference: {fileID: 0}
     - target: {fileID: 4630520901425600343, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5.5047727
@@ -3027,6 +3055,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1963927474}
     m_Modifications:
+    - target: {fileID: 4179702741404578549, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
+      propertyPath: bobPhase
+      value: 2.6999998
+      objectReference: {fileID: 0}
     - target: {fileID: 4630520901425600343, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 5.4752274
@@ -3155,6 +3187,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1963927474}
     m_Modifications:
+    - target: {fileID: 4179702741404578549, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
+      propertyPath: bobPhase
+      value: 5.3999996
+      objectReference: {fileID: 0}
     - target: {fileID: 4630520901425600343, guid: 08b9a035ce4095b41b580d04539e62a2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -18.004774
