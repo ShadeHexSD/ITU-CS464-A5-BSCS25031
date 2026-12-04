@@ -1478,6 +1478,94 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1939117800}
   m_CullTransparentMesh: 1
+--- !u!1 &2043531443
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2043531445}
+  - component: {fileID: 2043531444}
+  m_Layer: 0
+  m_Name: '[LevelLighting]'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2043531444
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2043531443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f2be7da0de4d874897ca07ccd957af7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelLighting
+  sun: {fileID: 1028388934}
+  looks:
+  - mood: a room with the lights on
+    sun: {r: 1, g: 1, b: 1, a: 1}
+    intensity: 0.6
+    ambient: {r: 0.29, g: 0.333, b: 0.408, a: 1}
+    fog: {r: 0.29, g: 0.333, b: 0.408, a: 1}
+    fogDensity: 0
+  - mood: morning
+    sun: {r: 1, g: 0.914, b: 0.784, a: 1}
+    intensity: 1.1
+    ambient: {r: 0.431, g: 0.525, b: 0.659, a: 1}
+    fog: {r: 0.604, g: 0.663, b: 0.745, a: 1}
+    fogDensity: 0.002
+  - mood: afternoon
+    sun: {r: 1, g: 0.757, b: 0.471, a: 1}
+    intensity: 0.95
+    ambient: {r: 0.353, g: 0.42, b: 0.549, a: 1}
+    fog: {r: 0.753, g: 0.706, b: 0.62, a: 1}
+    fogDensity: 0.005
+  - mood: night
+    sun: {r: 0.29, g: 0.353, b: 0.471, a: 1}
+    intensity: 0.28
+    ambient: {r: 0.137, g: 0.173, b: 0.267, a: 1}
+    fog: {r: 0.055, g: 0.075, b: 0.11, a: 1}
+    fogDensity: 0.012
+  - mood: glacial
+    sun: {r: 0.749, g: 0.902, b: 1, a: 1}
+    intensity: 0.55
+    ambient: {r: 0.243, g: 0.361, b: 0.471, a: 1}
+    fog: {r: 0.086, g: 0.196, b: 0.29, a: 1}
+    fogDensity: 0.02
+  - mood: storm
+    sun: {r: 0.784, g: 0.812, b: 0.863, a: 1}
+    intensity: 0.5
+    ambient: {r: 0.333, g: 0.376, b: 0.431, a: 1}
+    fog: {r: 0.227, g: 0.251, b: 0.282, a: 1}
+    fogDensity: 0.028
+  - mood: dusk
+    sun: {r: 1, g: 0.85, b: 0.72, a: 1}
+    intensity: 0.65
+    ambient: {r: 0.24, g: 0.28, b: 0.36, a: 1}
+    fog: {r: 0.15, g: 0.17, b: 0.22, a: 1}
+    fogDensity: 0.004
+--- !u!4 &2043531445
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2043531443}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1488,3 +1576,4 @@ SceneRoots:
   - {fileID: 434536855}
   - {fileID: 1088536838}
   - {fileID: 562906068}
+  - {fileID: 2043531445}
