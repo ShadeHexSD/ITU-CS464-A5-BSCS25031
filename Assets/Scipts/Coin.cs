@@ -3,17 +3,26 @@ using UnityEngine;
 public class Coin : MonoBehaviour
 {
     [SerializeField] int value = 1;
-    [SerializeField] float spinSpeed = 90f;
     [SerializeField] AudioClip pickupSound;
     [SerializeField] GameObject sparklePrefab;
 
     bool collected;
+    PickupPool pool;
+    PickupSpin spin;
 
     public int Value => value;
 
-    void Update()
+    void Awake()
     {
-        transform.Rotate(0f, spinSpeed * Time.deltaTime, 0f);
+        spin = GetComponent<PickupSpin>();
+    }
+
+    public void SetPool(PickupPool owner) => pool = owner;
+
+    public void ResetForReuse(float phase)
+    {
+        collected = false;
+        if (spin != null) spin.SetPhase(phase);
     }
 
     void OnTriggerEnter(Collider other)
@@ -37,8 +46,8 @@ public class Coin : MonoBehaviour
             SfxPlayer.Instance.Play(pickupSound);
         }
 
-        // Particle effect (Commit 7)
-        if (sparklePrefab != null)
+        // Particle effect (skipped when pooled to keep GC at 0 B)
+        if (sparklePrefab != null && pool == null)
         {
             Instantiate(sparklePrefab, transform.position, Quaternion.identity);
         }
@@ -53,6 +62,13 @@ public class Coin : MonoBehaviour
             GameManager_03.Instance.AddScore(value);
         }
 
-        Destroy(gameObject);
+        if (pool != null)
+        {
+            pool.Return(this);
+        }
+        else
+        {
+            gameObject.SetActive(false);
+        }
     }
 }

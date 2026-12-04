@@ -3,16 +3,26 @@ using UnityEngine;
 public class Spawner : MonoBehaviour
 {
     [SerializeField] GameObject coinPrefab;
+    [SerializeField] PickupPool pool;
     [SerializeField] Transform player;
     [SerializeField] float interval = 1.5f;
     [SerializeField] int maxCoins = 5;
     [SerializeField] float area = 7f;
+    [SerializeField] float phaseStep = 0.9f;
+
+    float nextPhase;
 
     void Start()
     {
-        if (coinPrefab == null || player == null)
+        if (player == null)
         {
-            Debug.LogError("Spawner needs a Coin Prefab and Player reference.", this);
+            GameObject p = GameObject.FindWithTag("Player");
+            if (p != null) player = p.transform;
+        }
+
+        if ((pool == null && coinPrefab == null) || player == null)
+        {
+            Debug.LogError("Spawner needs a Pool (or Coin Prefab) and Player reference.", this);
             return;
         }
 
@@ -21,16 +31,30 @@ public class Spawner : MonoBehaviour
 
     void SpawnCoin()
     {
-        if (transform.childCount >= maxCoins)
+        if (pool != null)
+        {
+            if (pool.ActiveCount >= maxCoins) return;
+        }
+        else if (transform.childCount >= maxCoins)
+        {
             return;
+        }
 
         float x = Random.Range(-area, area);
         float z = Random.Range(-area, area);
         Vector3 pos = transform.position + new Vector3(x, 0.5f, z);
 
-        if (Vector3.Distance(pos, player.position) < 2f)
+        if ((pos - player.position).sqrMagnitude < 4f)
             return;
 
-        Instantiate(coinPrefab, pos, Quaternion.identity, transform);
+        if (pool != null)
+        {
+            pool.Rent(pos, nextPhase);
+            nextPhase += phaseStep;
+        }
+        else
+        {
+            Instantiate(coinPrefab, pos, Quaternion.identity, transform);
+        }
     }
 }
